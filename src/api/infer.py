@@ -60,7 +60,7 @@ class RealtimeDetector:
             proba = F.softmax(out, dim=1)[:, 1]
             pred = out.argmax(dim=1)
 
-        result = raw_df[IDENTIFIER_COLS].copy()
+        result = raw_df[IDENTIFIER_COLS + ["PROTOCOL"]].copy()
         result["ts"] = [row.get("ts") for row in rows]
         result["uid"] = [row.get("uid") for row in rows]
         result["pred_label"] = pred.cpu().numpy()

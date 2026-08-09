@@ -113,7 +113,15 @@ def convert_row(row: dict[str, str], scaler_mean: dict[str, float]) -> dict[str,
     scaler_mean: dict ten_cot -> trung binh tap train (StandardScaler.mean_), dung lam gia tri
     mac dinh cho DEFAULT_MEAN_COLS (xem module docstring).
     """
-    proto = int(_num(row["ip_proto"], int))
+    proto_val = row.get("ip_proto", row.get("proto", "6"))
+    if str(proto_val).lower() == "tcp":
+        proto = 6
+    elif str(proto_val).lower() == "udp":
+        proto = 17
+    elif str(proto_val).lower() in ("icmp", "icmpv6"):
+        proto = 1
+    else:
+        proto = int(_num(proto_val, int))
     orig_bytes = _num(row.get("orig_bytes", "-"))
     resp_bytes = _num(row.get("resp_bytes", "-"))
     orig_pkts = int(_num(row.get("orig_pkts", "-"), int))
